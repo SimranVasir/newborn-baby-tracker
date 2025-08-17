@@ -1,0 +1,51 @@
+# Page snapshot
+
+```yaml
+- heading "BabyTracker" [level=1]
+- paragraph: Care & Love
+- button
+- navigation:
+  - link "Dashboard":
+    - /url: /
+  - link "Feed Tracking":
+    - /url: /feeds
+  - link "Diaper Changes":
+    - /url: /diapers
+  - link "Sleep Tracking":
+    - /url: /sleep
+  - link "Growth":
+    - /url: /growth
+  - link "Daily Checklist":
+    - /url: /checklist
+  - link "Shopping List":
+    - /url: /shopping
+  - link "Appointments":
+    - /url: /appointments
+  - link "Guides":
+    - /url: /guides
+  - link "Settings":
+    - /url: /settings
+- text: For educational purposes only
+- main:
+  - heading "Sleep Tracking" [level=1]
+  - paragraph: Monitor sleep patterns and quality
+  - button "Start Sleep"
+  - button "Manual Entry"
+  - paragraph: Today's Sleep
+  - paragraph: 0m
+  - paragraph: 0 naps
+  - paragraph: Average Nap
+  - paragraph: 0m
+  - paragraph: per session
+  - paragraph: Current Status
+  - paragraph: Awake
+  - paragraph: Ready for nap
+  - paragraph: Sleep Quality
+  - paragraph: Monitor
+  - paragraph: Overall trend
+  - textbox
+  - heading "Sleep History" [level=2]
+  - paragraph: No sleep sessions recorded yet
+  - paragraph: Click "Start Sleep" when baby falls asleep
+- alert
+```

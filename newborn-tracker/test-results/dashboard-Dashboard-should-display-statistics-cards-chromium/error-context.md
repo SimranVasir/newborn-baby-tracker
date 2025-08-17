@@ -1,0 +1,68 @@
+# Page snapshot
+
+```yaml
+- heading "BabyTracker" [level=1]
+- paragraph: Care & Love
+- button
+- navigation:
+  - link "Dashboard":
+    - /url: /
+  - link "Feed Tracking":
+    - /url: /feeds
+  - link "Diaper Changes":
+    - /url: /diapers
+  - link "Sleep Tracking":
+    - /url: /sleep
+  - link "Growth":
+    - /url: /growth
+  - link "Daily Checklist":
+    - /url: /checklist
+  - link "Shopping List":
+    - /url: /shopping
+  - link "Appointments":
+    - /url: /appointments
+  - link "Guides":
+    - /url: /guides
+  - link "Settings":
+    - /url: /settings
+- text: For educational purposes only
+- main:
+  - heading "Good Morning! 👶" [level=1]
+  - paragraph: Sunday, August 17, 2025
+  - text: 01:03:49 AM
+  - heading "Quick Actions" [level=2]
+  - link "Log Feed Track feeding":
+    - /url: /feeds
+    - heading "Log Feed" [level=3]
+    - paragraph: Track feeding
+  - link "Diaper Change Log diaper":
+    - /url: /diapers
+    - heading "Diaper Change" [level=3]
+    - paragraph: Log diaper
+  - link "Sleep Track sleep":
+    - /url: /sleep
+    - heading "Sleep" [level=3]
+    - paragraph: Track sleep
+  - link "Growth Record growth":
+    - /url: /growth
+    - heading "Growth" [level=3]
+    - paragraph: Record growth
+  - heading "Today's Overview" [level=2]
+  - text: Today 0
+  - paragraph: 0 mL total
+  - text: Today No feeds yet
+  - paragraph: Start tracking
+  - text: Today 0
+  - paragraph: mL per feed
+  - text: Today 98%
+  - paragraph: Great job!
+  - heading "Recent Feeds" [level=3]
+  - paragraph: No feeds recorded yet
+  - link "View all feeds →":
+    - /url: /feeds
+  - heading "Upcoming Tasks" [level=3]
+  - text: Next feeding due In approximately 2 hours Check diaper Last changed 3 hours ago Nap time Recommended in 30 minutes
+  - heading "Daily Tip" [level=3]
+  - paragraph: Remember to track feeding times consistently. This helps identify patterns and ensures your baby is getting proper nutrition. Most newborns feed 8-12 times per day.
+- alert
+```

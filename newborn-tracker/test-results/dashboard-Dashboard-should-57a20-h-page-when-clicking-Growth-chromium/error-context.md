@@ -1,0 +1,49 @@
+# Page snapshot
+
+```yaml
+- heading "BabyTracker" [level=1]
+- paragraph: Care & Love
+- button
+- navigation:
+  - link "Dashboard":
+    - /url: /
+  - link "Feed Tracking":
+    - /url: /feeds
+  - link "Diaper Changes":
+    - /url: /diapers
+  - link "Sleep Tracking":
+    - /url: /sleep
+  - link "Growth":
+    - /url: /growth
+  - link "Daily Checklist":
+    - /url: /checklist
+  - link "Shopping List":
+    - /url: /shopping
+  - link "Appointments":
+    - /url: /appointments
+  - link "Guides":
+    - /url: /guides
+  - link "Settings":
+    - /url: /settings
+- text: For educational purposes only
+- main:
+  - heading "Growth Tracking" [level=1]
+  - paragraph: Monitor your baby's growth and development
+  - button "Add Measurement"
+  - paragraph: Current Weight
+  - paragraph: No data
+  - paragraph: Add measurement
+  - paragraph: Current Height
+  - paragraph: No data
+  - paragraph: Add measurement
+  - paragraph: Head Circumference
+  - paragraph: No data
+  - paragraph: Add measurement
+  - paragraph: Last Measured
+  - paragraph: Never
+  - paragraph: Start tracking
+  - heading "Measurement History" [level=2]
+  - paragraph: No growth records yet
+  - paragraph: Click "Add Measurement" to start tracking
+- alert
+```

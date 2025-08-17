@@ -1,0 +1,203 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}   
+
+// NextAuth models
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String?   @unique
+  emailVerified DateTime?
+  name          String?
+  password      String?
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts      Account[]
+  sessions      Session[]
+  babies        Baby[]
+  babyAccess    BabyAccess[]
+  invitesSent   BabyAccess[] @relation("InvitedBy")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// Application models
+model Baby {
+  id          String   @id @default(cuid())
+  userId      String
+  name        String
+  dateOfBirth DateTime
+  gender      String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user             User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  babyAccess       BabyAccess[]
+  feeds            Feed[]
+  diapers          Diaper[]
+  checklistItems   ChecklistItem[]
+  shoppingItems    ShoppingItem[]
+  appointments     Appointment[]
+
+  @@index([userId])
+}
+
+model BabyAccess {
+  id         String    @id @default(cuid())
+  babyId     String
+  userId     String
+  role       String    // owner, editor, viewer
+  invitedBy  String?
+  acceptedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  baby    Baby  @relation(fields: [babyId], references: [id], onDelete: Cascade)
+  user    User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  inviter User? @relation("InvitedBy", fields: [invitedBy], references: [id])
+
+  @@unique([babyId, userId])
+  @@index([babyId])
+  @@index([userId])
+}
+
+model Feed {
+  id             String   @id @default(cuid())
+  babyId         String
+  userId         String?
+  timestamp      DateTime
+  amountMl       Float
+  feedType       String   // Breastmilk, Formula, Mixed
+  method         String   // Bottle, Direct breast, Syringe, Other
+  handExpression Boolean  @default(false)
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  baby Baby @relation(fields: [babyId], references: [id], onDelete: Cascade)
+
+  @@index([babyId])
+  @@index([timestamp])
+}
+
+model Diaper {
+  id          String   @id @default(cuid())
+  babyId      String
+  userId      String?
+  timestamp   DateTime
+  type        String   // pee, poop, both
+  poopColor   String?
+  consistency String?
+  amount      String?  // Small, Medium, Large
+  urineColor  String?
+  rash        Boolean  @default(false)
+  mucusBlood  Boolean  @default(false)
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  baby Baby @relation(fields: [babyId], references: [id], onDelete: Cascade)
+
+  @@index([babyId])
+  @@index([timestamp])
+}
+
+model ChecklistItem {
+  id        String   @id @default(cuid())
+  babyId    String
+  userId    String?
+  text      String
+  daily     Boolean  @default(false)
+  done      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  baby Baby @relation(fields: [babyId], references: [id], onDelete: Cascade)
+
+  @@index([babyId])
+}
+
+model ShoppingItem {
+  id        String   @id @default(cuid())
+  babyId    String
+  userId    String?
+  name      String
+  quantity  Int      @default(1)
+  estimate  Float?
+  store     String?
+  purchased Boolean  @default(false)
+  category  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  baby Baby @relation(fields: [babyId], references: [id], onDelete: Cascade)
+
+  @@index([babyId])
+}
+
+model Appointment {
+  id          String   @id @default(cuid())
+  babyId      String
+  userId      String?
+  datetime    DateTime
+  title       String
+  type        String   // Checkup, Vaccination, Lactation, Specialist, Other
+  provider    String?
+  location    String?
+  notesBefore String?
+  notesAfter  String?
+  status      String   @default("Upcoming") // Upcoming, Done
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  baby Baby @relation(fields: [babyId], references: [id], onDelete: Cascade)
+
+  @@index([babyId])
+  @@index([datetime])
+}

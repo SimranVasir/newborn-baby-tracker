@@ -1,0 +1,5 @@
+{
+  "scripts": {
+    "claude:yolo": "claude --cwd /workspace --dangerously-skip-permissions"
+  }
+}

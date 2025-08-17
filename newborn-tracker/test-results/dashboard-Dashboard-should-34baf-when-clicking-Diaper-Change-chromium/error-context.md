@@ -1,0 +1,53 @@
+# Page snapshot
+
+```yaml
+- heading "BabyTracker" [level=1]
+- paragraph: Care & Love
+- button
+- navigation:
+  - link "Dashboard":
+    - /url: /
+  - link "Feed Tracking":
+    - /url: /feeds
+  - link "Diaper Changes":
+    - /url: /diapers
+  - link "Sleep Tracking":
+    - /url: /sleep
+  - link "Growth":
+    - /url: /growth
+  - link "Daily Checklist":
+    - /url: /checklist
+  - link "Shopping List":
+    - /url: /shopping
+  - link "Appointments":
+    - /url: /appointments
+  - link "Guides":
+    - /url: /guides
+  - link "Settings":
+    - /url: /settings
+- text: For educational purposes only
+- main:
+  - heading "Diaper Tracking" [level=1]
+  - paragraph: Monitor diaper changes and baby's health
+  - button "Add Change"
+  - paragraph: Today's Changes
+  - paragraph: "0"
+  - paragraph: 0 wet, 0 dirty
+  - paragraph: Last Change
+  - paragraph: No changes
+  - paragraph: Start tracking
+  - paragraph: Health Alert
+  - paragraph: All clear
+  - paragraph: Healthy skin
+  - paragraph: Daily Average
+  - paragraph: 0 per hour
+  - paragraph: Change rate
+  - heading "Quick Log" [level=2]
+  - button "💧Wet"
+  - button "💩Dirty"
+  - button "💧💩Both"
+  - textbox
+  - heading "Change History" [level=2]
+  - paragraph: Loading diaper changes...
+- alert
+```

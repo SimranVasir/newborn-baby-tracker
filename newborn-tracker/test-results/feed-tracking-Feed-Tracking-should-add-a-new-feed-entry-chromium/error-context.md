@@ -1,0 +1,80 @@
+# Page snapshot
+
+```yaml
+- heading "BabyTracker" [level=1]
+- paragraph: Care & Love
+- button
+- navigation:
+  - link "Dashboard":
+    - /url: /
+  - link "Feed Tracking":
+    - /url: /feeds
+  - link "Diaper Changes":
+    - /url: /diapers
+  - link "Sleep Tracking":
+    - /url: /sleep
+  - link "Growth":
+    - /url: /growth
+  - link "Daily Checklist":
+    - /url: /checklist
+  - link "Shopping List":
+    - /url: /shopping
+  - link "Appointments":
+    - /url: /appointments
+  - link "Guides":
+    - /url: /guides
+  - link "Settings":
+    - /url: /settings
+- text: For educational purposes only
+- main:
+  - heading "Feed Tracking" [level=1]
+  - paragraph: Monitor your baby's feeding schedule and nutrition
+  - button "Add Feed"
+  - button
+  - paragraph: Today's Total
+  - paragraph: 0 mL
+  - paragraph: 0 feeds
+  - paragraph: Daily Average
+  - paragraph: 0 mL
+  - paragraph: per feed
+  - paragraph: Weekly Average
+  - paragraph: 0 mL
+  - paragraph: per day
+  - paragraph: Last Feed
+  - paragraph: No feeds
+  - paragraph: Start tracking
+  - heading "Quick Add" [level=2]
+  - button "30 mL"
+  - button "60 mL"
+  - button "90 mL"
+  - button "120 mL"
+  - button "150 mL"
+  - textbox
+  - heading "Feed History" [level=2]
+  - paragraph: No feeds recorded yet
+  - paragraph: Click "Add Feed" to start tracking
+  - heading "Add New Feed" [level=2]
+  - button
+  - text: Feed Type
+  - combobox:
+    - option "Breast Milk" [selected]
+    - option "Formula"
+    - option "Mixed"
+  - text: Method
+  - combobox:
+    - option "Breastfeeding"
+    - option "Bottle" [selected]
+    - option "Pumped"
+    - option "Cup"
+    - option "Spoon"
+  - text: Amount (mL)
+  - spinbutton: "100"
+  - text: Date & Time
+  - textbox: 2025-08-17T08:03
+  - checkbox "Hand Expression Used" [checked]
+  - text: Hand Expression Used Notes (optional)
+  - textbox "Any additional notes...": Test feed entry
+  - button "Save Feed"
+  - button "Cancel"
+- alert
+```
